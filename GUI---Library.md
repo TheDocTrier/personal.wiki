@@ -2,15 +2,33 @@ The GUI library is a bunch of functions that have been put together for the simp
 
 ----
 
-*screen* = [[gui.createSet(*monitor*)|gui.createSet]] 
+*screen* = [[gui.createSet(monitor)|gui.createSet]] 
 
 Returns a table containing all the necessary functions to create an interface. The interface will write to the monitor specified in the variable *monitor*, which must be the already wrapped to a supported peripheral object. 
 
 ----
 
-[[*screen*:draw()|gui.mDraw]]
+[[screen:draw()|gui.mDraw]]
 
 Renders out the interface information stored in *screen* to the monitor specified in gui.createSet(). The draw function renders interface objects in their stack order which is not always obvious. This is a key reason why you shouldn't have objects in the same gui set that overlap each other. Even though you can figure out exactly which one will come out on top, it's more flexible to instead use the function gui.drawLayers(...), putting the overlapping objects in different sets. 
+
+----
+
+idButton = [[screen:add(w, y, length, height)|gui.mAdd]]
+
+Adds a new gui object to the table *screen*. The object will be positioned at the coordinates (*x*, *y*), with (1, 1) being the top most part of the screen. The object will span *length* in the x direction (relative to the objects coordinates, and *height* in the y direction (Downwards). It also returns an id associated with the button just created. 
+
+----
+
+[[screen:rm(idbutton)|gui.mRm]]
+
+Removes the object in the table *screen* that has the id *idbutton*. 
+
+----
+
+[[screen:set(idbutton, bg, fg, cc)|gui.mSet]]
+
+Changes the default settings associated with screen:add. The background color of the button is set to *bg*. The text color is set to *fg*. Although it sounds like "ComputerCraft" *cc* here sets the color the button should become when clicked. 
 
 ----
 
