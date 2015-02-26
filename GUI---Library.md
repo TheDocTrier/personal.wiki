@@ -32,4 +32,44 @@ Changes the default settings associated with screen:add. The background color of
 
 ----
 
+[[screen:setText(idbutton, text, x, y)|gui.mSetText]]
+
+Sets the text that will appear within the gui object when screen:draw is executed. If the text is to long for the object length then screen:draw will error. The text that appears will be *text*. Newlines and carriage returns are not yet supported. The text will positioned at (*x*, *y*) relative to the object position. 
+
+----
+
+[[screen:timer(idbutton, idTime)|gui.mTimer]]
+
+**Deprecated** 
+
+Allows you to easily associate the gui object *idbutton* with the timer id *idTime* that you receive from executing the function os.startTimer. 
+
+----
+
+[[screen:repos(idbutton, x, y, l ,h)|gui.mRepos]]
+
+Repositions the gui object with id *idbutton* to the coordinates (*x*, *y*) with the dimensions of (*l*, *h*) relative to the new coordinates. 
+
+----
+
+[[screen:clear()|gui.mClear]]
+
+Clears out all objects stored in the gui set *screen*. 
+
+Note: It leaves all the functions inside the set and the set is still in working condition and can be rebuilt. 
+
+----
+
+[[screen:checkSet(event, wait)|gui.mCheckSet]]
+
+Checks the gui set *screen* for a gui object that has a location associated with *event*, which is supposed to be a click event. If it succeeds, it sets the object's clicked value to true and returns true with the object's id. 
+
+----
+
+[[screen:checkTime(alarm)|gui.mCheckTime]]
+
+Compares the alarm id *alarm* to see if it's associated with any of the gui object inside the set *screen*. If it succeeds in finding a match, it will set the matched object's clicked value to false and returns true. 
+
+----
+
 **Unfinished**
