@@ -72,4 +72,12 @@ Compares the alarm id *alarm* to see if it's associated with any of the gui obje
 
 ----
 
-**Unfinished**
+[[screen:img(image, x, y)|gui.mImg]]
+
+Unfinished/Not Working: Load the image *image* using the codec API. The image will be placed at the coordinates (*x*, *y*). 
+
+----
+
+[[gui.drawLayers(...)|gui.mDrawLayers]]
+
+Uses the above function screen.draw in order to draw multiple layers of objects. The layers will be drawn in order they appear in the arguments field. 
